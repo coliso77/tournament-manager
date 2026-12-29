@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
-app = FastAPI()
+fastapi_app = FastAPI()
 
-@app.get("/health")
+@fastapi_app.get("/api/health")
 def health():
     return {"status", "ok"}
