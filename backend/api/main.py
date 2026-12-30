@@ -17,6 +17,7 @@ def create_tournament(payload: TournamentCreate):
         points_per_win=payload.points_per_win,
         points_per_tie=payload.points_per_tie,
         points_per_loss=payload.points_per_loss,
+        structure=payload.structure,
         created_at=datetime.now()
     )
     return tournament

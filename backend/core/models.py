@@ -10,6 +10,8 @@ class Tournament(models.Model):
     points_per_loss = models.IntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    structure = models.CharField(default="bracket-single")
+
     def __str__(self):
         return self.name
     
