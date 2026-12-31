@@ -84,3 +84,31 @@ class TournamentEntry(models.Model):
 
     def __str__(self):
         return f"{self.tournament.name}: {self.team.name}"
+
+class Stage(models.Model):
+    # Breaks a tournament down
+
+    tournament = models.ForeignKey(Tournament, on_delete=models.CASCADE, related_name="stages")
+
+    class StageType(models.TextChoices):
+        GROUP = "group", "Group",
+        BRACKET = "bracket", "Bracket"
+
+    # TODO
+    # Add functionality for tracking everything
+
+class Bracket(models.Model):
+    # Data for a bracket stage in a tournament
+
+    stage = models.ForeignKey(Stage, on_delete=models.CASCADE, related_name="bracket")
+    
+    #TODO
+    # Add bracket functionality
+
+class Group(models.Model):
+    # Data for a bracket stage in a tournament
+
+    stage = models.ForeignKey(Stage, on_delete=models.CASCADE, related_name="group")
+    
+    #TODO
+    # Add bracket functionality
