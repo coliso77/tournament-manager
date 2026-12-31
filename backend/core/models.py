@@ -58,9 +58,29 @@ class Team(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
 
+    # For random owner notes
+    custom_fields = models.JSONField(default=dict, blank=True)
+
     # TODO
     # Code / Login
     # Communication handle
 
     def __str__(self):
         return f"Team: {self.name}"
+
+class TournamentEntry(models.Model):
+    # Connect a team to a tournament
+
+    # Team and Tournament
+    tournament = models.ForeignKey(Tournament, on_delete=models.CASCADE, related_name="entries")
+    team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name="tournament_entries")
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["tournament", "team"], name="unique_team_per_tournament"),
+        ]
+
+    score = models.IntegerField(default=0)
+
+    def __str__(self):
+        return f"{self.tournament.name}: {self.team.name}"
