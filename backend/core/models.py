@@ -2,35 +2,65 @@ from django.db import models
 
 # Create your models here.
 class Tournament(models.Model):
+    # Holds the tournament event, its rules, lifecycle, and integration settings
+
+    # Identity
     name = models.CharField(max_length=150)
 
-    rules = models.TextField(blank=True)
+    slug = models.SlugField(max_length=140, unique=True, blank=True)
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    # Format
+    class Format(models.TextChoices):
+        BRACKET_1 = "bracket_single", "Single Round Elimination Bracket"
+        BRACKET_2 = "bracket_double", "Double Round Elimination Bracket"
+        BRACKET_L = "bracket_losers", "Single Round Elimination Bracket with Losers Bracket"
+
+        LEAGUE_R = "league_round_robin", "Round Robin"
+        LEAGUE_S = "league_swiss_systems", "Swiss System"
+        LEAGUE_L = "league_ladder", "Ladder"
+
+        HYBRID = "hybrid", "Hybrid"
+    format = models.CharField(
+        max_length=50,
+        choices=Format,
+        default=Format.BRACKET_1
+    )
+
+    # Scoring    
     points_per_win = models.IntegerField(default=3)
     points_per_tie = models.IntegerField(default=1)
     points_per_loss = models.IntegerField(default=0)
-    created_at = models.DateTimeField(auto_now_add=True)
+    points_per_otl = models.IntegerField(default=0)
 
-    structure = models.CharField(default="bracket-single")
+    # For random owner notes
+    custom_fields = models.JSONField(default=dict, blank=True)
+
+    # TODO
+    # Add Owner account
+    # Status
+    # Player Drafts
+    # Communications... maybe through Discord???
+    # Archiving and deletion
+    # Scheduling
 
     def __str__(self):
-        return self.name
+        return f"{self.name}: {self.format}"
     
 class Team(models.Model):
-    tournament = models.ForeignKey(
-        Tournament,
-        on_delete=models.CASCADE,
-        related_name="teams"
-    )
+    # Stores entrant itdentity for tournaments
+
+    # Identity
     name = models.CharField(max_length=150)
+
+    slug = models.SlugField(max_length=140, unique=True, blank=True)
+
     created_at = models.DateTimeField(auto_now_add=True)
 
-    class Meta:
-        constraints = [
-            models.UniqueConstraint(
-                fields=["tournament", "name"],
-                name="unique_team_per_tournament",
-            )
-        ]
+    # TODO
+    # Code / Login
+    # Communication handle
 
     def __str__(self):
-        return f"{self.name} ({self.tournament.name})"
+        return f"Team: {self.name}"
