@@ -102,13 +102,26 @@ class Bracket(models.Model):
 
     stage = models.ForeignKey(Stage, on_delete=models.CASCADE, related_name="bracket")
     
-    #TODO
+    # TODO
     # Add bracket functionality
 
 class Group(models.Model):
-    # Data for a bracket stage in a tournament
+    # Data for a group stage in a tournament
 
     stage = models.ForeignKey(Stage, on_delete=models.CASCADE, related_name="group")
     
-    #TODO
+    # TODO
     # Add bracket functionality
+
+class Game(models.Model):
+    tournament = models.ForeignKey(Tournament, on_delete=models.CASCADE, related_name="games")
+    stage = models.ForeignKey(Stage, on_delete=models.CASCADE, related_name="games")
+    bracket = models.ForeignKey(Bracket, on_delete=models.CASCADE, related_name="games", blank=True, null=True)
+    group = models.ForeignKey(Group, on_delete=models.CASCADE, related_name="games", blank=True, null=True)
+
+    # TODO
+    # Add bracket coordinates
+    # Add routing (where winner/loser goes)
+    # Scores and updating
+    # Teams
+    # Overrid by admin?
