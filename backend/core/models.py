@@ -125,3 +125,8 @@ class Game(models.Model):
     # Scores and updating
     # Teams
     # Overrid by admin?
+
+class GameScore(models.Model):
+    # Stores the scores of a game for each team
+    team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name="game_scores")
+    game = models.ForeignKey(Game, on_delete=models.CASCADE, related_name="scores")
